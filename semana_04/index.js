@@ -1,15 +1,16 @@
 const express = require('express');
 const mongoose  = require('mongoose');
 const dotenv = require('dotenv');
+
 dotenv.config();
 const urldb = process.env.URI_DB;
-const moongose = require('mongoose');
-moongose.connect(urldb);
+mongoose.connect(urldb);
 const db = mongoose.connection;
+
 db.on('error', () => {console.error('Error de conexion')});
 db.once('open', () => {console.log('Conexion con el DB')});
 
-const PORT = 5000;
+const PORT = process.env.PORT;
 const app = express();
 
 app.use('/', (request, response) => {
