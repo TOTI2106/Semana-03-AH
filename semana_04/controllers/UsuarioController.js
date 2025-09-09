@@ -1,15 +1,47 @@
-const { response } = require('express');
-const User = require('/../models/UsuarioModel');
-const newUser = async( request, response) => {
-    const {nombre, email, password, foto} = request.body;
-    const usuario = new User({nombre, email, password, foto});
+//const User = require('../models/UsuarioModel.js');
+import { json } from 'express';
+import User from '../models/UsuarioModel.js'
+
+const newUser = async( request, response ) =>{
+    const { nombre, email, password, foto} = request.body;
+    const usuario = new User({ nombre, email, password, foto});
     const data = await usuario.save();
-    response.status(201).json({msg: "Ok", data});
+    response.status(201).json({ msg:"ok", data});
 }
 
-const listUsers = async (request, response)=>{
-    const usuarios = await  User.find ();
+const listUsers = async (request, response) =>{
+    const usuarios = await User.find();
     response.json(usuarios);
 }
+const getUserbyID = async (request, response) => {
+    const id = request.params.id;
+    const user = User.findById(id);
+    if(user){
+        response.status(200).json({data: user});
+    } else {
+        response.status(404).json({msg: "Usuario no encontrado"});
+    }
+}
 
-module.exports = {newUser, listUsers}
+const updateUserByID = async (request, response) => {
+    const id = request.params.id;
+    const body = request.body
+    const user = await User.findByIdAndUpdate(id, body);
+    if(user){
+        response.status(200).json({msg: "Usuario actualizado"});
+    } else {
+        response.status(404).json({msg: "Usuario no encontrado"});
+    }
+}
+
+const DeleteUserbyID = async (request, response) => {
+    const id = request.params.id;
+    const user = await User.findByIdAndDelete(id);
+    if(user){
+    response.status(200).json({msg: "Usuario Eliminado"});
+    } else {
+        response.status(404).json({msg: "Usuario no encontrado"})
+    }
+}
+export { newUser, listUsers, getUserbyID, updateUserByID, DeleteUserbyID };
+//module.exports = { newUser, listUsers }

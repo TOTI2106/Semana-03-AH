@@ -1,6 +1,7 @@
-const express = require('express');
-const mongoose  = require('mongoose');
-const dotenv = require('dotenv');
+import express from 'express'
+import mongoose from 'mongoose'
+import dotenv from 'dotenv'
+import routerAPI from './routes/index.js';
 
 dotenv.config();
 const urldb = process.env.URI_DB;
@@ -13,9 +14,11 @@ db.once('open', () => {console.log('Conexion con el DB')});
 const PORT = process.env.PORT;
 const app = express();
 
-app.use('/', (request, response) => {
+app.get('/', (request, response) => {
     response.send('<h1> API REST </h1>');
 })
+
+routerAPI(app);
 
 app.listen(PORT, () =>{
     console.log(`API Rest en el puerto ${PORT}`);

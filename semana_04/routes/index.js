@@ -1,6 +1,5 @@
-const usuarioRouter = require('./UsuarioRouter');
+import usuarioRouter from './UsuarioRouter.js';
 const routerAPI = (app) =>{
     app.use('/api/usuarios', usuarioRouter);
 }
-
-module.exports = routerAPI;
+export default routerAPI;
