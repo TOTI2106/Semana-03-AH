@@ -14,6 +14,10 @@ db.once('open', () => {console.log('Conexion con el DB')});
 const PORT = process.env.PORT;
 const app = express();
 
+app.use( express.json() );
+
+app.use('/', express.static('public'));
+
 app.get('/', (request, response) => {
     response.send('<h1> API REST </h1>');
 })
